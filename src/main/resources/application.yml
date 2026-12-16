@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # Lee variables desde backend/.env (formato CLAVE=valor). No se sube a git.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/recetafacil?createDatabaseIfNotExist=true&serverTimezone=America/Lima}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Lima
+  jackson:
+    time-zone: America/Lima
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  zona-horaria: America/Lima
+  uploads-dir: ${UPLOADS_DIR:uploads}
+  jwt:
+    # En producción define JWT_SECRET (mínimo 32 caracteres)
+    secret: ${JWT_SECRET:recetafacil-clave-de-desarrollo-cambiar-en-produccion-2026}
+    expiracion-horas: 168
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    # gemini-3-flash-preview fue el más rápido en las pruebas (2-6 s). Si Google lo retira (404)
+    # o está saturado, se prueban en orden los modelos de respaldo.
+    model: ${GEMINI_MODEL:gemini-3-flash-preview}
+    modelos-respaldo: ${GEMINI_MODELOS_RESPALDO:gemini-3.5-flash,gemini-3.8-flash}
+
+logging:
+  file:
+    name: logs/recetafacil.log

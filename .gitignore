@@ -1,0 +1,16 @@
+# Build
+target/
+
+# Datos locales
+uploads/
+logs/
+*.log
+
+# Secretos
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.claude/
